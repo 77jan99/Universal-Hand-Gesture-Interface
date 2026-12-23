@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0f16" />
+    <meta name="description" content="Gesture Studio — explore interactive 3D models and arrange objects with hand gestures." />
+    <title>Gesture Studio — Universal Gesture Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Gesture Studio home"><span class="brand-mark"><i></i><i></i><i></i></span><span>gesture<span class="brand-light">studio</span></span></a>
+        <nav class="workspace-switch" aria-label="Choose a workspace">
+          <button class="mode-btn" data-mode="2d">▦ <span>2D canvas</span></button>
+          <button class="mode-btn active" data-mode="3d">◇ <span>3D explorer</span></button>
+          <button class="device-btn" id="deviceBtn">⌁ <span>Devices</span><small id="deviceStatus">Not connected</small></button>
+        </nav>
+        <div class="top-actions"><button class="icon-button" id="themeBtn" aria-label="Switch to light theme" title="Switch theme">☼</button><button class="avatar" title="Gesture Studio">GS</button></div>
+      </header>
+
+      <main id="mainContent" class="main-layout">
+        <section class="stage-wrap" id="threeWorkspace">
+          <div class="scene-heading"><div><span class="eyebrow"><span class="live-dot"></span> LIVE MODEL SIMULATOR</span><h1>3D Engines Simulator</h1><p id="sceneSubtitle">Turbofan Jet Engine · Fan, compressors, combustor, turbines, nozzle</p></div><div class="scene-meta"><span class="tiny-tag">GESTURE READY</span><button class="stage-icon" id="fullscreenBtn" title="Enter fullscreen" aria-label="Enter fullscreen">⛶</button></div></div>
+          <div id="scene" class="scene"><div class="scene-grid"></div><canvas id="modelCanvas" aria-label="Interactive 3D model"></canvas><div class="scene-labels" id="sceneLabels"></div><div class="scene-hint"><span class="mouse-icon">⌖</span> DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM</div><div class="scene-corner">INTERACTIVE 3D MODEL</div></div>
+          <div class="model-rail"><div class="rail-heading"><span>MODEL LIBRARY</span><span class="rail-count">13 MODELS</span></div><div class="model-chips" id="modelChips"></div></div>
+        </section>
+
+        <aside class="control-panel" id="controlPanel">
+          <div class="panel-header"><div><span class="eyebrow">MODEL EXPLORER</span><h2 id="modelName">Turbofan Jet Engine</h2></div><span class="ready-pill"><i></i> READY</span></div>
+          <p class="model-description" id="modelDescription">Fan, compressors, combustor, turbines, nozzle</p>
+          <div class="tracking-card"><div class="tracking-row"><span>Tracking status</span><b><i class="status-dot"></i><span id="trackingText">Off</span></b></div><div class="tracking-row"><span>Hands detected</span><strong id="handsCount">0</strong></div></div>
+          <div class="control-section"><div class="section-title"><span>Model controls</span><span class="section-sub">3D VIEW</span></div><label class="range-label"><span>Part separation</span><output id="explodeOutput">42%</output></label><input id="explodeRange" type="range" min="0" max="100" value="42" /><label class="range-label"><span>Point size</span><output id="pointOutput">100%</output></label><input id="pointRange" type="range" min="50" max="160" value="100" /></div>
+          <div class="gesture-guide"><div class="section-title"><span>Gesture guide</span><span class="guide-note">NO CAMERA? USE MOUSE</span></div><ul id="gestureList"><li><b>○</b><span><strong>Open palm</strong><small>Separate and turn the model</small></span></li><li><b>⌁</b><span><strong>Pinch + move</strong><small>Pick up and move</small></span></li><li><b>↔</b><span><strong>Turn your wrist</strong><small>Rotate the object</small></span></li><li><b>⇔</b><span><strong>Two hands</strong><small>Zoom in or out</small></span></li><li><b>●</b><span><strong>Make a fist</strong><small>Release or stop</small></span></li><li><b>⌖</b><span><strong>Point</strong><small>Inspect a 3D part</small></span></li><li><b>Ⅱ</b><span><strong>Peace sign</strong><small>Switch model</small></span></li></ul></div>
+          <div class="part-card" id="partCard"><span class="part-icon">✦</span><div><strong id="partTitle">No part selected</strong><small id="partText">Point at a part, or click one, to read what it does.</small></div></div>
+          <div class="panel-actions"><button id="explodeBtn" class="action-btn">⊞ <span>Assemble</span></button><button id="spinBtn" class="action-btn">⟳ <span>Auto-rotate</span></button><button id="resetBtn" class="action-btn">↺ <span>Reset view</span></button><button id="nextBtn" class="action-btn primary">Next model <span>→</span></button></div>
+        </aside>
+      </main>
+
+      <section class="two-d-workspace hidden" id="twoDWorkspace">
+        <div class="two-d-head"><div><span class="eyebrow">MAKE · MOVE · ARRANGE</span><h1>2D canvas</h1><p>Arrange your objects with a pinch, a drag, or the arrow keys.</p></div><div class="zoom-control"><button id="zoomOut">−</button><span id="zoomPct">100%</span><button id="zoomIn">+</button></div></div>
+        <div class="two-d-content"><div class="canvas-area" id="canvasArea"><div class="canvas-grid"></div><div id="objectLayer" class="object-layer"><button class="canvas-object note" data-title="Gesture notes"><span>QUICK NOTE</span><b>Gesture notes</b><p>Open palm selects. Pinch, move, then twist your wrist.</p></button><button class="canvas-object move-card" data-title="Move me"><span>DRAG TO MOVE</span><b>Move me</b><div class="mini-wave">⌁ ⌁ ⌁</div></button><button class="canvas-object signal-card" data-title="Signal"><span>LIVE SIGNAL</span><b>Signal</b><div class="signal-wave"></div></button></div><div class="canvas-caption">INTERACTIVE CANVAS <span>OPEN PALM TO SELECT · PINCH TO MOVE</span></div></div><aside class="object-panel"><div class="section-title"><span>Objects</span><span class="section-sub">2D OBJECTS</span></div><p>Choose a starter</p><div class="object-tools"><button data-kind="card">▰ <span>Card</span></button><button data-kind="circle">◯ <span>Circle</span></button><button data-kind="hexagon">⬡ <span>Hexagon</span></button><button data-kind="star">✦ <span>Star</span></button><button data-kind="icon">✧ <span>Icon</span></button><button data-kind="text">≡ <span>Text card</span></button><button data-kind="sticky">▤ <span>Sticky note</span></button><button id="importPhoto">▧ <span>Import photo</span></button><input type="file" id="photoInput" accept="image/*" hidden /></div><div class="selected-object"><span>Selected</span><strong id="selectedObjectName">Signal</strong><span class="object-index">0</span></div><p class="keyboard-help">Open palm selects · pinch and move · twist to rotate · two hands zoom · fist releases.<br />Keyboard: arrows move, [ ] rotate, + / − zoom.</p></aside></div>
+      </section>
+      <footer><span>GESTURE STUDIO <i>·</i> UNIVERSAL GESTURE INTERFACE</span><span>Move naturally. Make something.</span></footer>
+    </div>
+    <div class="camera-modal hidden" id="cameraModal"><div class="modal-card"><button class="modal-close" id="closeCamera">×</button><span class="eyebrow">GESTURE INPUT</span><h2>Connect your camera</h2><p>Allow camera access to explore hands-free controls. Your video stays on this device.</p><div class="camera-preview" id="cameraPreview"><span>◉</span><b>CAMERA PREVIEW</b><small>Camera feed will appear here</small><video id="cameraVideo" autoplay playsinline muted></video></div><div class="modal-actions"><button class="action-btn" id="cancelCamera">Maybe later</button><button class="action-btn primary" id="startCamera">Enable camera <span>→</span></button></div></div></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
